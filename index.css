@@ -1,0 +1,263 @@
+* {
+    font-family: Inter;
+    margin: 0px;
+}
+
+body {
+    background-color: #efebe2;
+}
+
+main {
+    margin: 20px 20px;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 10px;
+
+    background-color: #ca0113;
+
+    text-align: center;
+    color: #efebe2;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: #ca0113;
+    font-weight: 900;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #ca0113;
+    border: none;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+
+    color: white;
+    font-size: 1rem;
+
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+button:hover {
+    translate: 0px -2px;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 6px 24px 0px, rgba(0, 0, 0, 0.15) 0px 0px 0px 1px;
+}
+
+#main-logo {
+    background-image: url('public/main-page-img.png');
+    background-color: #efebe2;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    width: 100%;
+    height: 100vh;
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+#main-logo::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 50%, #efebe2);
+    z-index: 2;
+    pointer-events: none;
+}
+
+#hero {
+    margin: auto;
+    text-align: center;
+    max-width: 500px;
+
+    margin-bottom: 50px;
+}
+
+#benefits-list {
+    margin-bottom: 50px;
+    justify-content: center;
+}
+
+#save-spot-title {
+    margin-bottom: 20px;
+}
+
+.book-button {
+    margin-top: 10px;
+    font-size: .9rem;
+}
+
+.barber-photo-container {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 100%;
+    outline: solid rgba(178, 163, 129, 0.35) 2px;
+    overflow: hidden;
+}
+
+.barber-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.barber-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 100%;
+    object-fit: cover;
+}
+
+.card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.card {
+    max-width: min(300px, 50vw);
+    padding: 10px 20px;
+
+    border-radius: 10px;
+    outline: solid rgba(178, 163, 129, 0.35) 2px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+}
+
+.card>.card-header {
+    margin-bottom: 5px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-on-scroll,
+.animate-child,
+.animate-solo {
+    opacity: 0;
+    transform: translateY(12px);
+    will-change: opacity, transform;
+}
+
+.in-view {
+    animation: fadeUp 600ms cubic-bezier(.22, .9, .32, 1) forwards;
+}
+
+/* when a group should be visible (used when a group element also has .animate-on-scroll)
+   JS will add .group-visible to force the container visible so children animations show */
+.animate-group.group-visible {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .animate-on-scroll,
+    .animate-child,
+    .animate-solo,
+    .in-view {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* Modal styles */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal[aria-hidden="false"] {
+    display: flex;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.modal-panel {
+    position: relative;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 10px 30px;
+    max-width: 420px;
+    width: 100%;
+    z-index: 2;
+}
+
+.modal-close {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    border: none;
+    background: transparent;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #ca0113;
+    padding: 0px 5px;
+}
+
+.modal-panel label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.modal-panel input[type="text"],
+.modal-panel input[type="tel"] {
+    width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    margin-bottom: 10px;
+}
+
+.modal-panel label {
+    display: block;
+    font-weight: 600;
+}
+
+.modal-actions {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.submit-button {
+    background: #ca0113;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#booking-form {
+    margin-top: 20px;
+}

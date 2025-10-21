@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clip & Ride</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <div id="main-logo" class="animate-on-scroll animate-solo"></div>
+    
+        <div id="hero" class="animate-group" data-stagger="0">
+            <h1 class="animate-child">Never wait in a line again</h1>
+            <p class="animate-child">Know how long you need to wait before even reaching our store.</p>
+        </div>
+    
+        <div id="benefits-list" class="card-list animate-group" data-stagger="200">
+            <div class="card animate-child">
+                <h2 class="card-header">Keep Cycling</h2>
+                <p class="card-content">Just book a time slot and come by. No need to wait in line when you could've been biking.</p>
+            </div>
+    
+            <div class="card animate-child">
+                <h2 class="card-header">Easy Signup</h2>
+                <p class="card-content">Enter your details once and you're good to go. We'll contact you when you're next in line.</p>
+            </div>
+        </div>
+    
+        <div class="animate-group">
+            <h1 id="save-spot-title" class="animate-child">Save Your Spot</h1>
+            <div id="barber-list" class="card-list">
+                <div class="card barber-card animate-child">
+                    <div class="barber-card-header">
+                        <div class="barber-photo-container">
+                            <img src="public/stock-man.jpg" alt="Alex the Barber" class="barber-photo">
+                        </div>
+    
+                        <h2 class="barber-name">Alex</h2>
+                    </div>
+
+                    <p class="barber-wait-time">Wait Time: 25 mins</p>
+                    <p class="barber-line-count">Line: 2</p>
+                    <button class="book-button">Book Now</button>
+                </div>
+    
+                <div class="card barber-card animate-child">
+                    <div class="barber-card-header">
+                        <div class="barber-photo-container">
+                            <img src="public/stock-woman.jpg" alt="Jamie the Barber" class="barber-photo">
+                        </div>
+    
+                        <h2 class="barber-name">Jamie</h2>
+                    </div>
+                    
+                    <p class="barber-wait-time">Wait Time: 10 mins</p>
+                    <p class="barber-line-count">Line: 1</p>
+                    <button class="book-button">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Clip & Ride. All rights reserved.</p>
+    </footer>
+
+    <!-- Booking modal -->
+    <div id="booking-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+            <h2 id="booking-title">Book with <span id="barber-name">Barber</span></h2>
+
+            <p id="estimated-ready">Estimated ready time: <strong id="ready-time">—</strong></p>
+
+            <form id="booking-form">
+                <label for="booking-name">Name</label>
+                <input type="text" id="booking-name" required>
+
+                <label for="booking-phone">Phone</label>
+                <input type="tel" id="booking-phone" required>
+
+                <div class="modal-actions">
+                    <button type="submit" class="submit-button">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
